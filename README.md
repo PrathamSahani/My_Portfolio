@@ -1,2 +1,2 @@
 # My_Portfolio
-🌐 My Portfolio | 💻 Explore My Work
+🌐 <a href="https://prathamsahani.github.io/My_Portfolio/"> My Portfolio</a> | 💻 Explore My Work
