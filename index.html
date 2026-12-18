@@ -1068,6 +1068,440 @@ body.light-theme .company-short { color: #42536e !important; }
   .company-logo-letters { font-size: 19px; }
 }
 
+
+/* =========================================================
+   ENHANCED MOTION LAYER — visual effects only; content intact
+   ========================================================= */
+:root {
+  --motion-ease: cubic-bezier(.2,.75,.2,1);
+  --motion-fast: 220ms;
+  --motion-slow: 850ms;
+}
+
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+.site-header { transition: box-shadow .35s ease, background .35s ease, border-color .35s ease; }
+body.has-scrolled .site-header {
+  box-shadow: 0 12px 34px rgba(0,0,0,.18);
+  border-bottom-color: rgba(121,242,198,.18);
+}
+
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .58;
+}
+.pointer-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+  background: radial-gradient(430px circle at var(--pointer-x, 50%) var(--pointer-y, 28%), rgba(121,242,198,.095), transparent 72%);
+  transition: opacity .35s ease;
+}
+body.light-theme .pointer-aura {
+  opacity: .48;
+  background: radial-gradient(430px circle at var(--pointer-x, 50%) var(--pointer-y, 28%), rgba(8,127,101,.10), transparent 72%);
+}
+.ambient-one { animation: aurora-drift-one 18s ease-in-out infinite alternate; }
+.ambient-two { animation: aurora-drift-two 22s ease-in-out infinite alternate; }
+
+/* Scroll reveals now use a soft depth + blur entrance. */
+.reveal {
+  opacity:  0;
+  transform: translate3d(0, 34px, 0) scale(.985);
+  filter: blur(7px);
+  transition:
+    opacity .85s var(--motion-ease),
+    transform .9s var(--motion-ease),
+    filter .8s ease;
+  backface-visibility: hidden;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0,0,0) scale(1);
+  filter: blur(0);
+}
+.section-heading.reveal.is-visible { animation: heading-arrive .9s var(--motion-ease) both; }
+
+/* Ambient hero motion. */
+.visual-orbit.orbit-one { animation: orbit-spin-one 34s linear infinite; }
+.visual-orbit.orbit-two { animation: orbit-spin-two 46s linear infinite; }
+.visual-glow { animation: glow-breathe 6s ease-in-out infinite, glow-hue 12s ease-in-out infinite alternate; }
+.developer-art { transform-origin: 50% 58%; }
+.floating-label { transition: border-color .3s ease, box-shadow .3s ease, background .3s ease; }
+.floating-label:hover {
+  border-color: rgba(121,242,198,.62);
+  box-shadow: 0 12px 35px rgba(0,0,0,.3), 0 0 24px rgba(121,242,198,.14);
+}
+.hero-title .gradient-text { background-size: 220% 100%; animation: gradient-flow 7s ease-in-out infinite; }
+.eyebrow-role { position: relative; overflow: hidden; }
+.eyebrow-role::after {
+  content: "";
+  position: absolute;
+  inset: -60% auto -60% -45%;
+  width: 32%;
+  transform: rotate(24deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  animation: badge-sheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Cards get a subtle glass sheen and pointer-driven depth. */
+.about-panel, .skill-group, .education-card, .certifications, .contact-form,
+.experience-card, .project-card { transform-style: preserve-3d; will-change: transform; }
+.about-panel::before, .skill-group::before, .education-card::before,
+.certifications::before, .contact-form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.075) 48%, transparent 72%);
+  transform: translateX(-110%);
+}
+.about-panel:hover::before, .skill-group:hover::before, .education-card:hover::before,
+.certifications:hover::before, .contact-form:hover::before {
+  opacity: 1;
+  animation: card-sheen 1.05s ease forwards;
+}
+.about-panel > *, .skill-group > *, .education-card > *, .certifications > *, .contact-form > * {
+  position: relative;
+  z-index: 1;
+}
+.about-panel, .skill-group, .education-card, .certifications, .contact-form {
+  transition: transform .35s var(--motion-ease), box-shadow .35s ease, border-color .35s ease;
+}
+.skill-list span {
+  transform: translateZ(0);
+  transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s var(--motion-ease), box-shadow .25s ease;
+}
+.skill-list span:hover { transform: translateY(-4px) scale(1.035); box-shadow: 0 8px 20px rgba(121,242,198,.13); }
+.skill-group.is-visible .skill-list span { animation: chip-pop .55s var(--motion-ease) both; animation-delay: calc(var(--chip-index, 0) * 32ms); }
+.stat-card { transition: transform .3s ease; }
+.stat-card:hover { transform: translateY(-5px); }
+.stat-card:hover .stat-number { text-shadow: 0 0 24px rgba(121,242,198,.3); }
+.experience-card { transition: border-color .35s ease, box-shadow .35s ease, transform .35s var(--motion-ease); }
+.experience-card:hover { border-color: rgba(121,242,198,.35); box-shadow: 0 30px 85px rgba(0,0,0,.28), 0 0 30px rgba(121,242,198,.06); }
+.timeline-rail span { animation: rail-node 2.8s ease-in-out infinite; }
+
+/* Dashboard polish. */
+.dashboard-window { transform-style: preserve-3d; }
+.dashboard-window::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -75%;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.08), transparent);
+  transform: skewX(-18deg);
+  animation: dashboard-sheen 8s ease-in-out infinite;
+}
+.chart-bars i { filter: drop-shadow(0 0 5px rgba(121,242,198,.12)); }
+.floating-code { transition: transform .3s ease, box-shadow .3s ease; }
+.floating-code:hover { transform: translateY(-7px) rotate(-2deg); box-shadow: 0 18px 34px rgba(0,0,0,.38), 0 0 20px rgba(121,242,198,.12); }
+
+/* Navigation and controls. */
+.desktop-nav a, .mobile-nav a { position: relative; }
+.desktop-nav a::after, .mobile-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mint), var(--purple));
+  transition: right .28s var(--motion-ease);
+}
+.desktop-nav a:hover::after, .desktop-nav a.is-active::after { right: 0; }
+.button, .icon-button, .hero-socials a, .cert-link { transform-style: preserve-3d; }
+.button { position: relative; overflow: hidden; }
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -130%;
+  width: 55%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.23), transparent);
+  transform: skewX(-22deg);
+  transition: left .65s ease;
+}
+.button:hover::after { left: 155%; }
+.button:active { transform: translateY(0) scale(.975); }
+.icon-button, .hero-socials a, .cert-link { transition: transform .28s var(--motion-ease), box-shadow .28s ease, color .2s ease, border-color .2s ease; }
+.hero-socials a:hover { box-shadow: 0 10px 24px rgba(121,242,198,.12); }
+
+/* Contact decoration and footer. */
+.contact-decoration-one { animation: slow-rotate 32s linear infinite; }
+.contact-decoration-two { animation: slow-rotate 24s linear infinite reverse; }
+.form-sparkle { display: inline-block; animation: sparkle-turn 8s linear infinite; }
+.contact-email span { display: inline-block; transition: transform .25s ease; }
+.contact-email:hover span { transform: translate(4px,-3px); }
+.site-footer { border-top: 1px solid rgba(159,178,220,.08); }
+
+/* Floating back-to-top control with a live scroll ring. */
+.scroll-top-button {
+  --ring-offset: 163.36;
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 150;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(121,242,198,.46);
+  border-radius: 50%;
+  color: #07130f;
+  background: linear-gradient(145deg, #a1ffdc, #61dcb7);
+  box-shadow: 0 12px 32px rgba(0,0,0,.28), 0 0 0 7px rgba(121,242,198,.075), 0 0 28px rgba(121,242,198,.18);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(.78) rotate(-12deg);
+  transition: opacity .3s ease, visibility .3s ease, transform .42s var(--motion-ease), box-shadow .3s ease;
+}
+.scroll-top-button.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1) rotate(0);
+}
+.scroll-top-button:hover {
+  transform: translateY(-5px) scale(1.06) rotate(-4deg);
+  box-shadow: 0 17px 38px rgba(0,0,0,.32), 0 0 0 9px rgba(121,242,198,.10), 0 0 34px rgba(121,242,198,.3);
+}
+.scroll-top-button:active { transform: translateY(-1px) scale(.96); }
+.scroll-top-button svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scroll-top-button .scroll-ring-track,
+.scroll-top-button .scroll-ring-progress { fill: none; stroke-width: 2.2; }
+.scroll-top-button .scroll-ring-track { stroke: rgba(7,19,15,.18); }
+.scroll-top-button .scroll-ring-progress {
+  stroke: rgba(7,19,15,.72);
+  stroke-linecap: round;
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: var(--ring-offset);
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset .12s linear;
+}
+.scroll-top-button .scroll-arrow { position: relative; z-index: 1; width: 22px; height: 22px; fill: none; stroke: #07130f; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-top-button .scroll-top-label {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface-strong);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  font: 700 10px ui-monospace, "SFMono-Regular", Consolas, monospace;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(7px,-50%);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+.scroll-top-button:hover .scroll-top-label { opacity: 1; transform: translate(0,-50%); }
+body.light-theme .scroll-top-button { color: #fff; background: linear-gradient(145deg, #159b7a, #087f65); border-color: rgba(8,127,101,.55); box-shadow: 0 12px 30px rgba(20,75,67,.2), 0 0 0 7px rgba(8,127,101,.08); }
+body.light-theme .scroll-top-button .scroll-ring-track { stroke: rgba(255,255,255,.25); }
+body.light-theme .scroll-top-button .scroll-ring-progress { stroke: rgba(255,255,255,.9); }
+body.light-theme .scroll-top-button .scroll-arrow { stroke: #fff; }
+
+@keyframes aurora-drift-one { from { transform: translate3d(0,0,0) scale(.96); } to { transform: translate3d(-28px,22px,0) scale(1.08); } }
+@keyframes aurora-drift-two { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(26px,-25px,0) scale(1.1); } }
+@keyframes orbit-spin-one { from { transform: rotate(-20deg) scaleY(.73); } to { transform: rotate(340deg) scaleY(.73); } }
+@keyframes orbit-spin-two { from { transform: rotate(40deg) scaleY(.72); } to { transform: rotate(-320deg) scaleY(.72); } }
+@keyframes glow-hue { from { filter: blur(12px) hue-rotate(0deg); } to { filter: blur(18px) hue-rotate(34deg); } }
+@keyframes gradient-flow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes badge-sheen { 0%,52%,100% { left: -45%; opacity: 0; } 60% { opacity: 1; } 76% { left: 130%; opacity: 0; } }
+@keyframes heading-arrive { 0% { letter-spacing: -.08em; } 100% { letter-spacing: inherit; } }
+@keyframes card-sheen { from { transform: translateX(-110%); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(110%); opacity: 0; } }
+@keyframes chip-pop { from { opacity: 0; transform: translateY(8px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rail-node { 0%,100% { box-shadow: 0 0 0 0 rgba(121,242,198,.22), 0 0 20px rgba(121,242,198,.45); } 50% { box-shadow: 0 0 0 8px rgba(121,242,198,0), 0 0 28px rgba(121,242,198,.72); } }
+@keyframes dashboard-sheen { 0%,58%,100% { left: -75%; opacity: 0; } 64% { opacity: 1; } 82% { left: 135%; opacity: 0; } }
+@keyframes slow-rotate { to { transform: rotate(360deg); } }
+@keyframes sparkle-turn { to { transform: rotate(360deg); } }
+
+@media (max-width: 540px) {
+  .scroll-top-button { width: 52px; height: 52px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
+  .scroll-top-button .scroll-arrow { width: 19px; height: 19px; }
+  .scroll-top-button .scroll-top-label { display: none; }
+  .pointer-aura { display: none; }
+  .ambient-canvas { opacity: .34; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-canvas, .pointer-aura { display: none !important; }
+  .ambient-one, .ambient-two, .visual-orbit, .visual-glow, .eyebrow-role::after,
+  .dashboard-window::after, .contact-decoration, .form-sparkle { animation: none !important; }
+  .reveal { opacity:  1 !important; transform: none !important; filter: none !important; }
+  .scroll-top-button { transition: opacity .01ms linear, visibility .01ms linear; }
+}
+
+
+
+/* Interactive atmosphere controls and canvas effects. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 110;
+}
+.nav-actions { gap: 8px; }
+.weather-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, .62);
+  box-shadow: 0 7px 22px rgba(0,0,0,.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.weather-toggle {
+  width: 31px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--text);
+  background: rgba(255,255,255,.035);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: transform .25s var(--motion-ease), background .25s ease,
+    border-color .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.weather-toggle span { display: block; transform: translateY(-.5px); }
+.weather-toggle:hover { transform: translateY(-3px) scale(1.08); background: rgba(255,255,255,.09); }
+.weather-toggle:active { transform: scale(.92); }
+.weather-toggle.is-active { animation: weather-button-pulse 2.2s ease-in-out infinite; }
+.weather-toggle[data-weather-effect="snow"].is-active { border-color: rgba(177,225,255,.72); background: rgba(114,188,255,.16); box-shadow: 0 0 17px rgba(125,196,255,.24); }
+.weather-toggle[data-weather-effect="fire"].is-active { border-color: rgba(255,157,83,.76); background: rgba(255,111,45,.16); box-shadow: 0 0 17px rgba(255,117,51,.25); }
+.weather-toggle[data-weather-effect="water"].is-active { border-color: rgba(91,190,255,.78); background: rgba(46,148,255,.16); box-shadow: 0 0 17px rgba(46,148,255,.25); }
+.weather-toggle[data-weather-effect="clouds"].is-active { border-color: rgba(219,229,255,.72); background: rgba(177,196,229,.16); box-shadow: 0 0 17px rgba(190,211,255,.2); }
+.weather-toggle[data-weather-effect="aurora"].is-active { border-color: rgba(153,242,211,.8); background: rgba(93,222,192,.16); box-shadow: 0 0 18px rgba(93,222,192,.25); }
+.weather-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.weather-effects-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 1;
+  contain: strict;
+}
+body.light-theme .weather-toggle-group { background: rgba(255,255,255,.76); box-shadow: 0 7px 22px rgba(33,52,88,.1); }
+body.light-theme .weather-toggle { background: rgba(30,50,80,.045); }
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+@keyframes weather-button-pulse {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.045); }
+}
+@media (max-width: 1040px) {
+  .weather-toggle-group { gap: 3px; padding: 3px; }
+  .weather-toggle { width: 29px; height: 30px; font-size: 15px; }
+  .nav-resume { display: none; }
+}
+@media (max-width: 800px) {
+  .nav-actions { gap: 7px; }
+  .mobile-nav { padding-top: 54px; }
+  .weather-toggle-group {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 120;
+  }
+}
+@media (max-width: 540px) {
+  .nav-actions { gap: 5px; }
+  .weather-toggle-group { top: calc(100% + 7px); right: 0; gap: 2px; padding: 3px; }
+  .weather-toggle { width: 27px; height: 28px; font-size: 14px; border-radius: 8px; }
+  .theme-toggle { width: 34px; height: 34px; }
+  .menu-toggle { width: 36px; height: 36px; }
+}
+/* Light-theme header controls: keep the mobile header and effect toggles bright. */
+body.light-theme .site-header {
+  background: rgba(246, 249, 253, .96);
+  border-bottom-color: rgba(52, 72, 112, .14);
+  box-shadow: 0 8px 26px rgba(33, 52, 88, .06);
+}
+body.light-theme .weather-toggle-group {
+  background: rgba(255, 255, 255, .97);
+  border-color: rgba(52, 72, 112, .17);
+  box-shadow: 0 8px 24px rgba(33, 52, 88, .12);
+}
+body.light-theme .weather-toggle {
+  color: #24334d;
+  background: #edf2f8;
+  border-color: rgba(52, 72, 112, .08);
+}
+body.light-theme .weather-toggle:hover {
+  background: #e2eaf4;
+  border-color: rgba(8, 127, 101, .28);
+}
+body.light-theme .weather-toggle:focus-visible {
+  outline-color: #087f65;
+}
+body.light-theme .theme-toggle,
+body.light-theme .menu-toggle {
+  color: #34445f;
+  background: rgba(255, 255, 255, .92);
+  border-color: rgba(52, 72, 112, .18);
+}
+body.light-theme .menu-toggle span { background: #34445f; }
+body.light-theme .mobile-nav {
+  background: rgba(248, 250, 254, .985);
+  border-bottom-color: rgba(52, 72, 112, .15);
+  box-shadow: 0 16px 35px rgba(33, 52, 88, .12);
+}
+body.light-theme .mobile-nav a {
+  color: #43516b;
+  border-bottom-color: rgba(52, 72, 112, .1);
+}
+body.light-theme .mobile-nav a:hover,
+body.light-theme .mobile-nav a:last-child { color: #087f65; }
+
+@media (max-width: 800px) {
+  body.light-theme .weather-toggle-group {
+    background: rgba(255, 255, 255, .98);
+    border-color: rgba(52, 72, 112, .2);
+    box-shadow: 0 10px 26px rgba(33, 52, 88, .14);
+  }
+}
+@media (max-width: 540px) {
+  body.light-theme .weather-toggle-group { background: #fff; }
+  body.light-theme .weather-toggle { background: #edf2f8; }
+  body.light-theme .weather-toggle.is-active { filter: saturate(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weather-toggle.is-active { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1097,6 +1531,14 @@ body.light-theme .company-short { color: #42536e !important; }
           <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
           <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
         </button>
+        <div class="weather-toggle-group" role="group" aria-label="Interactive weather and atmosphere effects">
+          <button class="weather-toggle" type="button" data-weather-effect="snow" aria-pressed="false" aria-label="Start snowfall" title="Snowfall — click to toggle"><span aria-hidden="true">🎄</span></button>
+          <button class="weather-toggle" type="button" data-weather-effect="fire" aria-pressed="false" aria-label="Start fire sparks" title="Fire sparks — click to toggle"><span aria-hidden="true">🔥</span></button>
+          <button class="weather-toggle" type="button" data-weather-effect="water" aria-pressed="false" aria-label="Start rainfall" title="Rain — click to toggle"><span aria-hidden="true">💧</span></button>
+          <button class="weather-toggle" type="button" data-weather-effect="clouds" aria-pressed="false" aria-label="Start drifting clouds" title="Clouds — click to toggle"><span aria-hidden="true">☁️</span></button>
+          <button class="weather-toggle" type="button" data-weather-effect="aurora" aria-pressed="false" aria-label="Start aurora lights" title="Aurora — click to toggle"><span aria-hidden="true">🌌</span></button>
+          <span class="sr-only" id="weatherEffectsStatus" role="status" aria-live="polite"></span>
+        </div>
         <a class="button button-small button-outline nav-resume" href="https://drive.google.com/file/d/1j8vW4pHzgMM2bXTU73VIc7VbWxx-eJbO/view" target="_blank" rel="noopener noreferrer" aria-label="Open resume on Google Drive">Resume <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span><span></span>
@@ -1379,6 +1821,15 @@ body.light-theme .company-short { color: #42536e !important; }
       <a class="back-to-top" href="#top">Back to top ↑</a>
     </div>
   </footer>
+
+  <button class="scroll-top-button" id="scrollTopButton" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1" title="Back to top">
+    <svg viewBox="0 0 60 60" aria-hidden="true">
+      <circle class="scroll-ring-track" cx="30" cy="30" r="26" />
+      <circle class="scroll-ring-progress" cx="30" cy="30" r="26" />
+    </svg>
+    <svg class="scroll-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+    <span class="scroll-top-label">Back to top</span>
+  </button>
   <script>
 (() => {
   "use strict";
@@ -1577,5 +2028,477 @@ body.light-theme .company-short { color: #42536e !important; }
   } catch (error) { console.warn("Resume preview is unavailable in this browser.", error); }
 
   </script>
+  <script>
+
+/* Advanced interaction layer: scroll-to-top, particles, spotlight and depth. */
+(() => {
+  "use strict";
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const scrollTopButton = document.getElementById("scrollTopButton");
+  const ringProgress = scrollTopButton?.querySelector(".scroll-ring-progress");
+  const footerTopLink = document.querySelector(".back-to-top");
+  const topLinks = [...document.querySelectorAll('a[href="#top"]')];
+  const header = document.querySelector(".site-header");
+
+  const scrollToTop = () => {
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    } catch {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  };
+
+  // Explicit click handling fixes the footer link even in browsers where the
+  // CSS smooth-scroll anchor behavior is unreliable.
+  [...topLinks, ...(footerTopLink && !topLinks.includes(footerTopLink) ? [footerTopLink] : [])]
+    .forEach(link => link.addEventListener("click", event => {
+      event.preventDefault();
+      scrollToTop();
+    }));
+
+  scrollTopButton?.addEventListener("click", scrollToTop);
+
+  let scrollTicking = false;
+  const updateScrollUI = () => {
+    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
+    const showButton = window.scrollY > 420;
+
+    document.body.classList.toggle("has-scrolled", window.scrollY > 24);
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (scrollTopButton) {
+      scrollTopButton.classList.toggle("is-visible", showButton);
+      scrollTopButton.setAttribute("aria-hidden", String(!showButton));
+      scrollTopButton.tabIndex = showButton ? 0 : -1;
+      scrollTopButton.style.setProperty("--ring-offset", String(163.36 * (1 - progress)));
+    }
+    scrollTicking = false;
+  };
+  const requestScrollUpdate = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }
+  };
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  updateScrollUI();
+
+  // Small animated particle field. It is decorative, responsive and disabled
+  // for visitors who request reduced motion.
+  if (!prefersReducedMotion) {
+    const canvas = document.createElement("canvas");
+    canvas.className = "ambient-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.prepend(canvas);
+    const context = canvas.getContext("2d", { alpha: true });
+
+    if (context) {
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+      let particles = [];
+      const particleCount = () => Math.min(window.innerWidth < 600 ? 24 : 58, Math.max(14, Math.floor(window.innerWidth / 23)));
+
+      const resizeCanvas = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(width * pixelRatio);
+        canvas.height = Math.floor(height * pixelRatio);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        particles = Array.from({ length: particleCount() }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - .5) * .22,
+          vy: (Math.random() - .5) * .22,
+          radius: Math.random() * 1.6 + .45
+        }));
+      };
+
+      const drawParticles = () => {
+        context.clearRect(0, 0, width, height);
+        const lightTheme = document.body.classList.contains("light-theme");
+        const particleColor = lightTheme ? "8,127,101" : "145,235,211";
+        const lineColor = lightTheme ? "8,127,101" : "166,149,255";
+
+        particles.forEach((particle, index) => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          if (particle.x < -10) particle.x = width + 10;
+          if (particle.x > width + 10) particle.x = -10;
+          if (particle.y < -10) particle.y = height + 10;
+          if (particle.y > height + 10) particle.y = -10;
+
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fillStyle = `rgba(${particleColor},${lightTheme ? .34 : .52})`;
+          context.fill();
+
+          for (let next = index + 1; next < particles.length; next += 1) {
+            const other = particles[next];
+            const dx = particle.x - other.x;
+            const dy = particle.y - other.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < 118) {
+              context.beginPath();
+              context.moveTo(particle.x, particle.y);
+              context.lineTo(other.x, other.y);
+              context.strokeStyle = `rgba(${lineColor},${(1 - distance / 118) * (lightTheme ? .10 : .16)})`;
+              context.lineWidth = .7;
+              context.stroke();
+            }
+          }
+        });
+        window.requestAnimationFrame(drawParticles);
+      };
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      drawParticles();
+    }
+  }
+
+  // Pointer-following ambient light adds depth without changing page layout.
+  if (finePointer && !prefersReducedMotion) {
+    const aura = document.createElement("div");
+    aura.className = "pointer-aura";
+    aura.setAttribute("aria-hidden", "true");
+    document.body.append(aura);
+    let pointerFrame = false;
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 3;
+    document.addEventListener("pointermove", event => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!pointerFrame) {
+        pointerFrame = true;
+        window.requestAnimationFrame(() => {
+          aura.style.setProperty("--pointer-x", `${pointerX}px`);
+          aura.style.setProperty("--pointer-y", `${pointerY}px`);
+          pointerFrame = false;
+        });
+      }
+    }, { passive: true });
+  }
+
+  // Gentle 3D card tilt on desktop pointer devices only.
+  if (finePointer && !prefersReducedMotion) {
+    const tiltCards = document.querySelectorAll(".about-panel, .skill-group, .education-card, .certifications, .contact-form");
+    tiltCards.forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        const rotateY = (x - .5) * 5;
+        const rotateX = (.5 - y) * 4;
+        card.style.transform = `perspective(950px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // Stagger each technology chip after its skill card reveals.
+  document.querySelectorAll(".skill-list span").forEach((chip, index) => {
+    chip.style.setProperty("--chip-index", String(index % 14));
+  });
+
+  // Keep active navigation feedback in sync with the section in view.
+  const navLinks = [...document.querySelectorAll(".desktop-nav a")];
+  const observedSections = navLinks
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && observedSections.length) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-28% 0px -62% 0px", threshold: 0 });
+    observedSections.forEach(section => sectionObserver.observe(section));
+  }
+})();
+  </script>
+
+  <script>
+  /* Independent click-to-toggle ambient effects: snow, fire, rain, clouds and aurora. */
+  (() => {
+    "use strict";
+
+    const controls = [...document.querySelectorAll("[data-weather-effect]")];
+    if (!controls.length) return;
+
+    const status = document.getElementById("weatherEffectsStatus");
+    const canvas = document.createElement("canvas");
+    canvas.className = "weather-effects-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const context = canvas.getContext("2d", { alpha: true });
+    if (!context) {
+      controls.forEach(button => { button.disabled = true; });
+      if (status) status.textContent = "Atmosphere effects are unavailable in this browser.";
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const activeEffects = new Set();
+    const particles = { snow: [], fire: [], water: [], clouds: [] };
+    const random = (min, max) => Math.random() * (max - min) + min;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let pixelRatio = 1;
+    let frameId = 0;
+    let previousTime = 0;
+    let elapsed = 0;
+
+    const sizes = {
+      snow: prefersReducedMotion ? 34 : 105,
+      fire: prefersReducedMotion ? 18 : 48,
+      water: prefersReducedMotion ? 28 : 82,
+      clouds: 7
+    };
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 1.8);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
+
+    function makeSnow() {
+      return {
+        x: random(0, width), y: random(-height, height),
+        radius: random(1, 3.1), speed: random(.45, 1.45),
+        drift: random(-.35, .35), phase: random(0, Math.PI * 2),
+        opacity: random(.38, .88)
+      };
+    }
+
+    function makeFire() {
+      return {
+        x: random(0, width), y: random(0, height),
+        radius: random(1.1, 3.5), speed: random(1.1, 3.1),
+        drift: random(-.8, .8), age: random(0, 90), life: random(48, 115),
+        hue: random(18, 49)
+      };
+    }
+
+    function makeRain() {
+      return {
+        x: random(0, width), y: random(-height, height),
+        length: random(8, 22), speed: random(5, 10),
+        drift: random(-1.1, -.25), opacity: random(.18, .5)
+      };
+    }
+
+    function makeCloud() {
+      return {
+        x: random(-180, width), y: random(height * .08, height * .65),
+        scale: random(.65, 1.65), speed: random(.12, .34),
+        opacity: random(.07, .17)
+      };
+    }
+
+    function fillPool(name, factory) {
+      const pool = particles[name];
+      while (pool.length < sizes[name]) pool.push(factory());
+      if (pool.length > sizes[name]) pool.length = sizes[name];
+      return pool;
+    }
+
+    function drawSnow(delta) {
+      const pool = fillPool("snow", makeSnow);
+      for (const flake of pool) {
+        flake.y += flake.speed * delta;
+        flake.x += (flake.drift + Math.sin(elapsed * .0008 + flake.phase) * .3) * delta;
+        if (flake.y > height + 8) { flake.y = -8; flake.x = random(0, width); }
+        if (flake.x < -8) flake.x = width + 8;
+        if (flake.x > width + 8) flake.x = -8;
+        context.beginPath();
+        context.fillStyle = `rgba(235,247,255,${flake.opacity})`;
+        context.shadowColor = "rgba(190,225,255,.65)";
+        context.shadowBlur = 7;
+        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.shadowBlur = 0;
+    }
+
+    function drawFire(delta) {
+      const pool = fillPool("fire", makeFire);
+      for (const spark of pool) {
+        spark.age += delta;
+        spark.y -= spark.speed * delta;
+        spark.x += (spark.drift + Math.sin(elapsed * .003 + spark.age) * .35) * delta;
+        if (spark.age > spark.life || spark.y < -15) {
+          Object.assign(spark, makeFire(), { y: height + random(5, 80), age: 0 });
+        }
+        const lifeRatio = Math.max(0, 1 - spark.age / spark.life);
+        const alpha = lifeRatio * .7;
+        context.beginPath();
+        context.fillStyle = `hsla(${spark.hue},100%,${55 + (1-lifeRatio)*20}%,${alpha})`;
+        context.shadowColor = "rgba(255,112,37,.8)";
+        context.shadowBlur = 12;
+        context.arc(spark.x, spark.y, spark.radius * lifeRatio + .3, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.shadowBlur = 0;
+    }
+
+    function drawRain(delta) {
+      const pool = fillPool("water", makeRain);
+      context.lineWidth = 1.15;
+      context.lineCap = "round";
+      for (const drop of pool) {
+        drop.y += drop.speed * delta;
+        drop.x += drop.drift * delta;
+        if (drop.y > height + 25 || drop.x < -30) {
+          Object.assign(drop, makeRain(), { y: random(-100, -12), x: random(0, width) });
+        }
+        context.beginPath();
+        context.strokeStyle = `rgba(111,190,255,${drop.opacity})`;
+        context.moveTo(drop.x, drop.y);
+        context.lineTo(drop.x + drop.drift * 1.8, drop.y + drop.length);
+        context.stroke();
+      }
+    }
+
+    function drawClouds(delta) {
+      const pool = fillPool("clouds", makeCloud);
+      for (const cloud of pool) {
+        cloud.x += cloud.speed * delta;
+        if (cloud.x > width + 220) cloud.x = -230;
+        const s = cloud.scale;
+        context.save();
+        context.translate(cloud.x, cloud.y);
+        context.scale(s, s);
+        context.fillStyle = `rgba(205,222,246,${cloud.opacity})`;
+        context.shadowColor = "rgba(185,214,255,.12)";
+        context.shadowBlur = 20;
+        context.beginPath();
+        context.arc(-40, 8, 23, 0, Math.PI * 2);
+        context.arc(-13, -5, 31, 0, Math.PI * 2);
+        context.arc(20, 3, 25, 0, Math.PI * 2);
+        context.arc(43, 12, 17, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+      context.shadowBlur = 0;
+    }
+
+    function drawAurora() {
+      context.save();
+      context.globalCompositeOperation = "screen";
+      const baseY = height * .22;
+      for (let band = 0; band < 4; band++) {
+        const phase = elapsed * (.00022 + band * .000035) + band * 1.7;
+        const y = baseY + band * height * .055;
+        const gradient = context.createLinearGradient(0, y - 90, width, y + 100);
+        gradient.addColorStop(0, "rgba(64,220,185,0)");
+        gradient.addColorStop(.25, "rgba(87,235,188,.22)");
+        gradient.addColorStop(.55, "rgba(115,157,255,.19)");
+        gradient.addColorStop(.82, "rgba(190,112,255,.16)");
+        gradient.addColorStop(1, "rgba(64,220,185,0)");
+        context.beginPath();
+        context.moveTo(-80, y);
+        context.bezierCurveTo(width * .2, y - 95 * Math.sin(phase), width * .42, y + 85 * Math.cos(phase * .8), width * .62, y - 45 * Math.sin(phase * 1.2));
+        context.bezierCurveTo(width * .78, y - 100 * Math.cos(phase), width * .9, y + 65 * Math.sin(phase), width + 80, y - 15);
+        context.strokeStyle = gradient;
+        context.lineWidth = 34 + band * 8;
+        context.lineCap = "round";
+        context.shadowColor = "rgba(98,231,196,.3)";
+        context.shadowBlur = 32;
+        context.stroke();
+      }
+      context.restore();
+    }
+
+    function render(now) {
+      if (!activeEffects.size || document.hidden) {
+        frameId = 0;
+        context.clearRect(0, 0, width, height);
+        return;
+      }
+      const delta = previousTime ? Math.min(2.2, (now - previousTime) / 16.67) : 1;
+      previousTime = now;
+      elapsed += now ? delta * 16.67 : 16.67;
+      context.clearRect(0, 0, width, height);
+
+      if (activeEffects.has("clouds")) drawClouds(delta);
+      if (activeEffects.has("aurora")) drawAurora();
+      if (activeEffects.has("water")) drawRain(delta);
+      if (activeEffects.has("snow")) drawSnow(delta);
+      if (activeEffects.has("fire")) drawFire(delta);
+
+      frameId = window.requestAnimationFrame(render);
+    }
+
+    function startAnimation() {
+      if (!frameId && activeEffects.size && !document.hidden) {
+        previousTime = 0;
+        frameId = window.requestAnimationFrame(render);
+      }
+    }
+
+    function stopAnimationIfIdle() {
+      if (activeEffects.size) return;
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      previousTime = 0;
+      context.clearRect(0, 0, width, height);
+    }
+
+    const labels = {
+      snow: "Snowfall", fire: "Fire sparks", water: "Rain", clouds: "Drifting clouds", aurora: "Aurora lights"
+    };
+
+    controls.forEach(button => {
+      button.addEventListener("click", () => {
+        const effect = button.dataset.weatherEffect;
+        if (!effect) return;
+        const turningOn = !activeEffects.has(effect);
+        if (turningOn) {
+          activeEffects.add(effect);
+          if (particles[effect]) particles[effect].length = 0;
+        } else {
+          activeEffects.delete(effect);
+        }
+        button.classList.toggle("is-active", turningOn);
+        button.setAttribute("aria-pressed", String(turningOn));
+        button.setAttribute("aria-label", `${turningOn ? "Stop" : "Start"} ${labels[effect].toLowerCase()}`);
+        if (status) status.textContent = `${labels[effect]} ${turningOn ? "started" : "stopped"}.`;
+        if (turningOn) startAnimation();
+        else stopAnimationIfIdle();
+      });
+    });
+
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = 0;
+      } else {
+        startAnimation();
+      }
+    });
+    resizeCanvas();
+  })();
+  </script>
+
 </body>
 </html>
